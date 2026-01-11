@@ -1,0 +1,54 @@
+// Binary search predefine program.//  
+
+#include <iostream>
+#include <algorithm>
+#include <string>
+using namespace std;
+
+int main() {
+    string str = "abcdefg";
+    char key = 'e';
+
+    if (binary_search(str.begin(), str.end(), key))
+        cout << "Character found";
+    else
+        cout << "Character not found";
+
+    return 0;
+}
+
+// Binary search users define function.//
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string str = "abcdefg";
+    char key = 'c';
+
+    int low = 0;
+    int high = str.length() - 1;
+    int mid;
+    bool found = false;
+
+    while (low <= high) {
+        mid = (low + high) / 2;
+
+        if (str[mid] == key) {
+            found = true;
+            break;
+        }
+        else if (str[mid] < key)
+            low = mid + 1;
+        else
+            high = mid - 1;
+    }
+
+    if (found)
+        cout << "Character found at position: " << mid;
+    else
+        cout << "Character not found";
+
+    return 0;
+}
