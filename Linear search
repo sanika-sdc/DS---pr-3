@@ -1,0 +1,52 @@
+# DS---pr-3
+
+//Linear search predefine function//
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string str = "computer";
+    char key = 'p';
+
+    int pos = str.find(key);
+
+    if (pos != string::npos)
+        cout << "Character found at position: " << pos;
+    else
+        cout << "Character not found";
+
+    return 0;
+}
+
+// linear search in user defined function//
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string str;
+    char key;
+    int flag = 0;
+
+    cout << "Enter a string: ";
+    cin >> str;
+
+    cout << "Enter character to search: ";
+    cin >> key;
+
+    for (int i = 0; i < str.length(); i++) {
+        if (str[i] == key) {
+            cout << "Character found at position: " << i;
+            flag = 1;
+            break;
+        }
+    }
+
+    if (flag == 0)
+        cout << "Character not found";
+
+    return 0;
+}
